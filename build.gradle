@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.6-SNAPSHOT'
+	id 'fabric-loom' version '1.10-SNAPSHOT'
 	id 'maven-publish'
 }
 
@@ -71,7 +71,8 @@ dependencies {
 
 	modApi include("org.ladysnake.cardinal-components-api:cardinal-components-level:${project.cca_version}")
 
-	modImplementation 'curse.maven:guardvillagers-571503:5427036'
+	// Guard Villagers mod is out-of-date
+	//modImplementation 'curse.maven:guardvillagers-571503:5427036'
 
 	modImplementation "maven.modrinth:midnightlib:${project.midnightlib_version}"
 
@@ -91,7 +92,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	// Minecraft 1.18 (1.18-pre2) upwards uses Java 17.
+	// Minecraft 1.20.5 (24w14a) upwards uses Java 21.
 	it.options.release = 21
 }
 
